@@ -1,14 +1,11 @@
 package com.hb0730.boot.admin.modules.sci.monitor.controller;
 
 import cn.hutool.core.util.StrUtil;
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.hb0730.boot.admin.base.R;
-import com.hb0730.boot.admin.modules.sci.monitor.model.bo.SciExportBo;
 import com.hb0730.boot.admin.modules.sci.monitor.model.entity.SciSum;
 import com.hb0730.boot.admin.modules.sci.monitor.service.SciSumService;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletResponse;

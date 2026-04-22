@@ -4,13 +4,11 @@ import cn.hutool.core.util.StrUtil;
 import com.hb0730.boot.admin.base.R;
 import com.hb0730.boot.admin.modules.sys.system.model.entity.SysUser;
 import com.hb0730.boot.admin.modules.sys.system.model.vo.RestPasswdVO;
-import com.hb0730.boot.admin.modules.sys.system.model.vo.UserVO;
 import com.hb0730.boot.admin.modules.sys.system.service.SysUserService;
 import com.hb0730.boot.admin.security.util.SecurityUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import javax.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
