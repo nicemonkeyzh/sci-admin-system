@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hb0730.boot.admin.modules.sci.science.mapper.SciWorkLearningMapper">
+
+    <resultMap id="BaseResultMap" type="com.hb0730.boot.admin.modules.sci.science.model.entity.SciWorkLearning">
+            <id property="id" column="id" jdbcType="VARCHAR"/>
+            <result property="nickname" column="nickname" jdbcType="VARCHAR"/>
+            <result property="username" column="username" jdbcType="VARCHAR"/>
+            <result property="department" column="department" jdbcType="VARCHAR"/>
+            <result property="title" column="title" jdbcType="VARCHAR"/>
+            <result property="firstAuthor" column="first_author" jdbcType="VARCHAR"/>
+            <result property="otherAuthor" column="other_author" jdbcType="VARCHAR"/>
+            <result property="isbn" column="isbn" jdbcType="VARCHAR"/>
+            <result property="press" column="press" jdbcType="VARCHAR"/>
+            <result property="cip" column="cip" jdbcType="VARCHAR"/>
+            <result property="workTime" column="work_time" jdbcType="TIMESTAMP"/>
+            <result property="textNumber" column="text_number" jdbcType="VARCHAR"/>
+            <result property="point" column="point" jdbcType="VARCHAR"/>
+            <result property="bonus" column="bonus" jdbcType="VARCHAR"/>
+            <result property="level" column="level" jdbcType="VARCHAR"/>
+            <result property="path" column="path" jdbcType="VARCHAR"/>
+            <result property="status" column="status" jdbcType="TINYINT"/>
+            <result property="modified" column="modified" jdbcType="TIMESTAMP"/>
+            <result property="type" column="type" jdbcType="VARCHAR"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,nickname,username,
+        department,title,first_author,
+        other_author,isbn,press,
+        cip,work_time,text_number,
+        point,bonus,level,
+        path,status,modified,
+        type,remark
+    </sql>
+    <update id="updateByIds">
+        UPDATE sci_work_learning
+        SET status = #{status}
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+    <select id="queryPage" resultType="com.hb0730.boot.admin.modules.sci.science.model.entity.SciWorkLearning">
+        select * from sci_work_learning t
+        where 1=1
+        <if test="query.username!=null and query.username!=''">
+            AND t.username = #{query.username}
+        </if>
+        <if test="query.nickname!=null and query.nickname!=''">
+            AND t.nickname = #{query.nickname}
+        </if>
+        <if test="query.department!=null and query.department!=''">
+            AND t.department = #{query.department}
+        </if>
+        <if test="query.title!=null and query.title!=''">
+            AND t.title LIKE CONCAT('%',#{query.title},'%')
+        </if>
+        <if test="query.firstAuthor!=null and query.firstAuthor!=''">
+            AND t.first_author = #{query.firstAuthor}
+        </if>
+        <if test="query.otherAuthor!=null and query.otherAuthor!=''">
+            AND t.other_author LIKE CONCAT('%',#{query.otherAuthor},'%')
+        </if>
+        <if test="query.level!=null and query.level!=''">
+            AND t.level = #{query.level}
+        </if>
+        <if test="query.type!=null and query.type!=''">
+            AND t.type = #{query.type}
+        </if>
+        <if test="query.status != null and !query.status.isEmpty()">
+            AND t.status IN
+            <foreach item="status" collection="query.status" open="(" separator="," close=")">
+                #{status}
+            </foreach>
+        </if>
+        <if test="query.workTime != null">
+            AND t.work_time = #{query.workTime}
+        </if>
+        <if test="query.startTime != null">
+            AND t.modified &gt;= #{query.startTime}
+        </if>
+        <if test="query.endTime != null">
+            AND t.modified &lt;= #{query.endTime}
+        </if>
+        ORDER BY t.status ASC, t.modified DESC
+    </select>
+</mapper>

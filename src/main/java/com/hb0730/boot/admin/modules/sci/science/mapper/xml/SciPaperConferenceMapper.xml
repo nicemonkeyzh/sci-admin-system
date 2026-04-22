@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hb0730.boot.admin.modules.sci.science.mapper.SciPaperConferenceMapper">
+
+    <resultMap id="BaseResultMap" type="com.hb0730.boot.admin.modules.sci.science.model.entity.SciPaperConference">
+            <id property="id" column="id" jdbcType="VARCHAR"/>
+            <result property="username" column="username" jdbcType="VARCHAR"/>
+            <result property="nickname" column="nickname" jdbcType="VARCHAR"/>
+            <result property="department" column="department" jdbcType="VARCHAR"/>
+            <result property="title" column="title" jdbcType="VARCHAR"/>
+            <result property="firstAuthor" column="first_author" jdbcType="VARCHAR"/>
+            <result property="otherAuthor" column="other_author" jdbcType="VARCHAR"/>
+            <result property="press" column="press" jdbcType="VARCHAR"/>
+            <result property="confName" column="conf_name" jdbcType="VARCHAR"/>
+            <result property="spot" column="spot" jdbcType="VARCHAR"/>
+            <result property="confTime" column="conf_time" jdbcType="VARCHAR"/>
+            <result property="level" column="level" jdbcType="VARCHAR"/>
+            <result property="type" column="type" jdbcType="VARCHAR"/>
+            <result property="point" column="point" jdbcType="VARCHAR"/>
+            <result property="bonus" column="bonus" jdbcType="VARCHAR"/>
+            <result property="textNumber" column="text_number" jdbcType="VARCHAR"/>
+            <result property="path" column="path" jdbcType="VARCHAR"/>
+            <result property="status" column="status" jdbcType="TINYINT"/>
+            <result property="modified" column="modified" jdbcType="TIMESTAMP"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,username,nickname,
+        department,title,first_author,
+        other_author,press,conf_name,
+        spot,conf_time,level,
+        type,point,bonus,
+        text_number,path,status,
+        modified,remark
+    </sql>
+    <update id="updateByIds">
+        UPDATE sci_paper_conference
+        SET status = #{status}
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+    <select id="queryPage" resultType="com.hb0730.boot.admin.modules.sci.science.model.entity.SciPaperConference" >
+        select * from sci_paper_conference t
+        where 1=1
+        <if test="query.username!=null and query.username!=''">
+            AND t.username = #{query.username}
+        </if>
+        <if test="query.nickname!=null and query.nickname!=''">
+            AND t.nickname = #{query.nickname}
+        </if>
+        <if test="query.department!=null and query.department!=''">
+            AND t.department = #{query.department}
+        </if>
+        <if test="query.title!=null and query.title!=''">
+            AND t.title LIKE CONCAT('%',#{query.title},'%')
+        </if>
+        <if test="query.firstAuthor!=null and query.firstAuthor!=''">
+            AND t.first_author = #{query.firstAuthor}
+        </if>
+        <if test="query.otherAuthor!=null and query.otherAuthor!=''">
+            AND t.other_author LIKE CONCAT('%',#{query.otherAuthor},'%')
+        </if>
+        <if test="query.press!=null and query.press!=''">
+            AND t.press = #{query.press}
+        </if>
+        <if test="query.confName!=null and query.confName!=''">
+            AND t.conf_name LIKE CONCAT('%',#{query.confName},'%')
+        </if>
+        <if test="query.level!=null and query.level!=''">
+            AND t.level = #{query.level}
+        </if>
+        <if test="query.type!=null and query.type!=''">
+            AND t.type = #{query.type}
+        </if>
+        <if test="query.status != null and !query.status.isEmpty()">
+            AND t.status IN
+            <foreach item="status" collection="query.status" open="(" separator="," close=")">
+                #{status}
+            </foreach>
+        </if>
+        <if test="query.confTime != null">
+            AND t.conf_time = #{query.confTime}
+        </if>
+        <if test="query.startTime != null">
+            AND t.modified &gt;= #{query.startTime}
+        </if>
+        <if test="query.endTime != null">
+            AND t.modified &lt;= #{query.endTime}
+        </if>
+        ORDER BY t.status ASC, t.modified DESC
+    </select>
+
+    <select id="findAll" resultType="com.hb0730.boot.admin.modules.sci.science.model.entity.SciPaperConference">
+        select
+        <foreach collection="selectedFields" item="field" separator=", ">
+            ${@com.hb0730.boot.admin.base.util.NamingUtil@camelToUnderscore(field)}
+        </foreach>
+        from ${sqlTableName}
+        <where>
+            1=1
+            <if test="startTime != null">
+                AND  ${@com.hb0730.boot.admin.base.util.NamingUtil@camelToUnderscore(timeType)}&gt;= #{startTime}
+            </if>
+            <if test="endTime != null">
+                AND ${@com.hb0730.boot.admin.base.util.NamingUtil@camelToUnderscore(timeType)} &lt;= #{endTime}
+            </if>
+        </where>
+        <if test="timeType != null">
+            ORDER BY ${@com.hb0730.boot.admin.base.util.NamingUtil@camelToUnderscore(timeType)} DESC
+        </if>
+    </select>
+</mapper>

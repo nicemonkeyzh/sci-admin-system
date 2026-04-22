@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hb0730.boot.admin.modules.sys.system.mapper.SysPermissionMapper">
+    <sql id="field_list">
+        p.id,
+        p.parent_id,
+        p.path,
+        p.name,
+        p.title,
+        p.icon,
+        p.show_link,
+        p.`rank`,
+        p.component,
+        p.show_parent,
+        p.keep_alive,
+        p.is_frame,
+        p.menu_type,
+        p.perms,
+        p.is_enable,
+        p.created,
+        p.created_by,
+        p.modified,
+        p.modified_by
+    </sql>
+    <delete id="delPermissionByIds">
+        DELETE FROM sys_permission WHERE id in
+        <foreach collection="permissionIds" item="item" index="index" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+    </delete>
+    <select id="allPermissionIds" resultType="java.lang.String">
+        SELECT a.id
+        FROM sys_permission a
+    </select>
+    <!--查询菜单根据ID-->
+    <select id="listMenuByIds"
+            resultType="com.hb0730.boot.admin.modules.sys.system.model.entity.SysPermission">
+        SELECT
+        <include refid="field_list"/>
+        FROM sys_permission p
+        WHERE p.menu_type in (0,1)
+        <choose>
+            <when test="is_enabled != null and is_enabled">
+                AND p.is_enable = 1
+            </when>
+            <when test="is_enabled != null and !is_enabled">
+                AND p.is_enable = 0
+            </when>
+        </choose>
+        <if test="ids != null and ids.size >0">
+            AND p.id in
+            <foreach collection="ids" item="item" index="index" separator="," open="(" close=")">
+                '${item}'
+            </foreach>
+        </if>
+        order by `rank`
+    </select>
+    <!--查询权限-->
+    <select id="listPermission"
+            resultType="com.hb0730.boot.admin.modules.sys.system.model.entity.SysPermission">
+        SELECT
+        <include refid="field_list"/>
+        FROM sys_permission p
+        WHERE p.menu_type=2
+        <if test="ids != null and ids.size > 0">
+            AND p.id in
+            <foreach collection="ids" item="item" index="index" separator="," open="(" close=")">
+                '${item}'
+            </foreach>
+        </if>
+        <choose>
+            <when test="is_enabled != null and is_enabled">
+                AND p.is_enable = 1
+            </when>
+            <when test="is_enabled != null and !is_enabled">
+                AND p.is_enable = 0
+            </when>
+        </choose>
+    </select>
+    <!--根据角色ID查询菜单与权限-->
+    <select id="listByRoleIds"
+            resultType="com.hb0730.boot.admin.modules.sys.system.model.entity.SysPermission">
+        SELECT
+        <include refid="field_list"/>
+        FROM sys_permission p,sys_role_permission t
+        WHERE t.permission_id = p.id
+        AND t.role_id in
+        <foreach collection="roleIds" item="item" separator="," open="(" close=")">
+            '${item}'
+        </foreach>
+        <choose>
+            <when test="is_enabled != null and is_enabled">
+                AND p.is_enable = 1
+            </when>
+            <when test="is_enabled != null and !is_enabled">
+                AND p.is_enable = 0
+            </when>
+        </choose>
+    </select>
+    <!--菜单与权限-->
+    <select id="list" resultType="com.hb0730.boot.admin.modules.sys.system.model.entity.SysPermission">
+        SELECT
+        <include refid="field_list"/>
+        FROM sys_permission p
+        WHERE 1=1
+        <choose>
+            <when test="is_enabled != null and is_enabled">
+                AND p.is_enable = 1
+            </when>
+            <when test="is_enabled != null and !is_enabled">
+                AND p.is_enable = 0
+            </when>
+        </choose>
+    </select>
+</mapper>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hb0730.boot.admin.modules.sci.science.mapper.SciManagementPlatformMapper">
+
+    <resultMap id="BaseResultMap" type="com.hb0730.boot.admin.modules.sci.science.model.entity.SciManagementPlatform">
+            <id property="id" column="id" jdbcType="VARCHAR"/>
+            <result property="principal" column="principal" jdbcType="VARCHAR"/>
+            <result property="department" column="department" jdbcType="VARCHAR"/>
+            <result property="title" column="title" jdbcType="VARCHAR"/>
+            <result property="platNumber" column="plat_number" jdbcType="VARCHAR"/>
+            <result property="level" column="level" jdbcType="VARCHAR"/>
+            <result property="platDep" column="plat_dep" jdbcType="VARCHAR"/>
+            <result property="platTime" column="plat_time" jdbcType="TIMESTAMP"/>
+            <result property="path" column="path" jdbcType="VARCHAR"/>
+            <result property="modified" column="modified" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+
+    <select id="queryPage"
+            resultType="com.hb0730.boot.admin.modules.sci.science.model.entity.SciManagementPlatform">
+        SELECT * FROM sci_management_platform t
+        WHERE 1=1
+        <if test="query.department != null and query.department != ''">
+            AND t.department = #{query.department}
+        </if>
+        <if test="query.title != null and query.title != ''">
+            AND t.title LIKE CONCAT('%', #{query.title}, '%')
+        </if>
+        <if test="query.startTime != null">
+            AND t.plat_time &gt;= #{query.startTime}
+        </if>
+        <if test="query.endTime != null">
+            AND t.plat_time &lt;= #{query.endTime}
+        </if>
+        ORDER BY  t.modified DESC
+    </select>
+</mapper>

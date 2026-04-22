@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hb0730.boot.admin.modules.sci.science.mapper.SciAchievementConversionMapper">
+
+    <resultMap id="BaseResultMap" type="com.hb0730.boot.admin.modules.sci.science.model.entity.SciAchievementConversion">
+            <id property="id" column="id" jdbcType="VARCHAR"/>
+            <result property="username" column="username" jdbcType="VARCHAR"/>
+            <result property="nickname" column="nickname" jdbcType="VARCHAR"/>
+            <result property="department" column="department" jdbcType="VARCHAR"/>
+            <result property="title" column="title" jdbcType="VARCHAR"/>
+            <result property="conType" column="con_type" jdbcType="VARCHAR"/>
+            <result property="supportBudget" column="support_budget" jdbcType="VARCHAR"/>
+            <result property="firstAuthor" column="first_author" jdbcType="VARCHAR"/>
+            <result property="otherAuthor" column="other_author" jdbcType="VARCHAR"/>
+            <result property="conDep" column="con_dep" jdbcType="VARCHAR"/>
+            <result property="conTime" column="con_time" jdbcType="TIMESTAMP"/>
+            <result property="point" column="point" jdbcType="VARCHAR"/>
+            <result property="bonus" column="bonus" jdbcType="VARCHAR"/>
+            <result property="path" column="path" jdbcType="VARCHAR"/>
+            <result property="status" column="status" jdbcType="TINYINT"/>
+            <result property="modified" column="modified" jdbcType="TIMESTAMP"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+    </resultMap>
+    <update id="updateByIds">
+        UPDATE sci_achievement_conversion
+        SET status = #{status}
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <select id="queryPage"
+            resultType="com.hb0730.boot.admin.modules.sci.science.model.entity.SciAchievementConversion">
+        SELECT * FROM sci_achievement_conversion t
+        WHERE 1=1
+        <if test="query.username != null and query.username != ''">
+            AND t.username = #{query.username}
+        </if>
+        <if test="query.nickname != null and query.nickname != ''">
+            AND t.nickname = #{query.nickname}
+        </if>
+        <if test="query.department != null and query.department != ''">
+            AND t.department = #{query.department}
+        </if>
+        <if test="query.title != null and query.title != ''">
+            AND t.title LIKE CONCAT('%', #{query.title}, '%')
+        </if>
+        <if test="query.conType != null and query.conType != ''">
+            AND t.con_type = #{query.conType}
+        </if>
+        <if test="query.firstAuthor != null and query.firstAuthor != ''">
+            AND t.first_author = #{query.firstAuthor}
+        </if>
+        <if test="query.otherAuthor != null and query.otherAuthor != ''">
+            AND t.other_author LIKE CONCAT('%', #{query.otherAuthor}, '%')
+        </if>
+        <if test="query.conDep != null and query.conDep != ''">
+            AND t.con_dep = #{query.conDep}
+        </if>
+        <if test="query.conTime != null">
+            AND t.con_time = #{query.conTime}
+        </if>
+        <if test="query.startTime != null">
+            AND t.modified &gt;= #{query.startTime}
+        </if>
+        <if test="query.endTime != null">
+            AND t.modified &lt;= #{query.endTime}
+        </if>
+        <if test="query.status != null and !query.status.isEmpty()">
+            AND t.status IN
+            <foreach item="status" collection="query.status" open="(" separator="," close=")">
+                #{status}
+            </foreach>
+        </if>
+        ORDER BY t.status ASC, t.modified DESC
+    </select>
+</mapper>

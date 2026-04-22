@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hb0730.boot.admin.modules.sci.monitor.mapper.SciSumMapper">
+
+    <select id="selectDetailByYear" resultType="com.hb0730.boot.admin.modules.sci.monitor.model.entity.SciSum">
+        SELECT
+            id,
+            department,
+            '会议论文' AS type,
+            nickname,
+            username,
+            title,
+            conf_time AS sumTime,
+            conf_name AS sumName,
+            type AS level,
+            remark,
+            point,
+            bonus,
+            created
+        FROM sci_paper_conference
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '科研期刊' AS type,
+            nickname,
+            username,
+            title,
+            jour_time AS sumTime,
+            jour_name AS sumName,
+            type AS level,
+            remark,
+            point,
+            bonus,
+            created
+        FROM sci_paper_journal
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '学术著作' AS type,
+            nickname,
+            username,
+            title,
+            work_time AS sumTime,
+            press AS sumName,
+            level AS level,
+            type AS remark,
+            point,
+            0 AS bonus,
+            created
+        FROM sci_work_learning
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '纵向立项' AS type,
+            nickname,
+            username,
+            title,
+            app_time AS sumTime,
+            pro_source AS sumName,
+            CONCAT(level, ' ', property) AS level,
+            remark,
+            point,
+            bonus,
+            created
+        FROM sci_vertical_approval
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '纵向结项' AS type,
+            nickname,
+            username,
+            title,
+            finish_time AS sumTime,
+            pro_source AS sumName,
+            CONCAT(level, ' ', property) AS level,
+            remark,
+            point,
+            bonus,
+            created
+        FROM sci_vertical_finish
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '横向立项' AS type,
+            nickname,
+            username,
+            title,
+            app_time AS sumTime,
+            pro_dep AS sumName,
+            CONCAT(support_budget, '万') AS level,
+            remark,
+            point,
+            bonus,
+            created
+        FROM sci_horizontal_approval
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '横向结项' AS type,
+            nickname,
+            username,
+            title,
+            finish_time AS sumTime,
+            pro_dep AS sumName,
+            CONCAT(support_budget, '万') AS level,
+            remark,
+            point,
+            bonus,
+            created
+        FROM sci_horizontal_finish
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '软件著作' AS type,
+            nickname,
+            username,
+            title,
+            app_time AS sumTime,
+            sof_dep AS sumName,
+            type AS level,
+            way AS remark,
+            point,
+            0 AS bonus,
+            created
+        FROM sci_intell_software
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '获批专利' AS type,
+            nickname,
+            username,
+            title,
+            IF(pat_status = '申请', finish_time, app_time) AS sumTime,
+            pat_dep AS sumName,
+            type AS level,
+            pat_status AS remark,
+            point,
+            bonus,
+            created
+        FROM sci_intell_patent
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '学术交流' AS type,
+            nickname,
+            username,
+            title,
+            com_time AS sumTime,
+            com_dep AS sumName,
+            level AS level,
+            remark,
+            0 AS point,
+            0 AS bonus,
+            created
+        FROM sci_academic_communicate
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '学术称号' AS type,
+            nickname,
+            username,
+            title,
+            app_time AS sumTime,
+            des_dep AS sumName,
+            level AS level,
+            remark,
+            0 AS point,
+            0 AS bonus,
+            created
+        FROM sci_academic_designation
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '获批奖励' AS type,
+            nickname,
+            username,
+            title,
+            award_time AS sumTime,
+            award_dep AS sumName,
+            award_category AS level,
+            award_grade AS remark,
+            point,
+            bonus,
+            created
+        FROM sci_scholarship_award
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '音美展览' AS type,
+            nickname,
+            username,
+            title,
+            show_time AS sumTime,
+            show_org AS sumName,
+            show_grade AS level,
+            remark,
+            point,
+            bonus,
+            created
+        FROM sci_scholarship_show
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '体育比赛' AS type,
+            nickname,
+            username,
+            sport_name AS title,
+            sport_time AS sumTime,
+            sport_org AS sumName,
+            sport_grade AS level,
+            sport_category AS remark,
+            point,
+            bonus,
+            created
+        FROM sci_scholarship_sport
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '智库建设' AS type,
+            nickname,
+            username,
+            title,
+            setup_time AS sumTime,
+            setup_dep AS sumName,
+            level AS level,
+            remark,
+            point,
+            bonus,
+            created
+        FROM sci_achievement_setup
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        UNION ALL
+
+        SELECT
+            id,
+            department,
+            '成果转化' AS type,
+            nickname,
+            username,
+            title,
+            con_time AS sumTime,
+            con_dep AS sumName,
+            CONCAT(support_budget, '万') AS level,
+            con_type AS remark,
+            point,
+            bonus,
+            created
+        FROM sci_achievement_conversion
+        WHERE YEAR(created) = #{year} AND status = 5
+
+        GROUP BY
+            department, username, nickname
+        ORDER BY
+            department, username
+    </select>
+    <select id="selectCensusByYear" resultType="com.hb0730.boot.admin.modules.sci.monitor.model.entity.SciSum">
+        SELECT
+            NULL AS id,
+            department,
+            NULL AS type,
+            nickname,
+            username,
+            NULL AS title,
+            NULL AS sumTime,
+            NULL AS sumName,
+            NULL AS level,
+            NULL AS remark,
+            SUM(
+                    CASE
+                        WHEN point REGEXP '^[0-9]+(\\.[0-9]+)?$'
+                THEN CAST(point AS DECIMAL(10,2))
+                        ELSE 0
+                        END
+            ) AS point,
+            SUM(IFNULL(bonus, 0)) AS bonus,
+            NULL AS created
+        FROM (
+                 SELECT department, username, nickname, point, bonus, created
+                 FROM sci_paper_conference
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, point, bonus, created
+                 FROM sci_paper_journal
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, point, 0 AS bonus, created
+                 FROM sci_work_learning
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, point, bonus, created
+                 FROM sci_vertical_approval
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, point, bonus, created
+                 FROM sci_vertical_finish
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, point, bonus, created
+                 FROM sci_horizontal_approval
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, point, bonus, created
+                 FROM sci_horizontal_finish
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, point, 0 AS bonus, created
+                 FROM sci_intell_software
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, point, bonus, created
+                 FROM sci_intell_patent
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, 0 AS point, 0 AS bonus, created
+                 FROM sci_academic_communicate
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, 0 AS point, 0 AS bonus, created
+                 FROM sci_academic_designation
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, point, bonus, created
+                 FROM sci_scholarship_award
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, point, bonus, created
+                 FROM sci_scholarship_show
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, point, bonus, created
+                 FROM sci_scholarship_sport
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, point, bonus, created
+                 FROM sci_achievement_setup
+                 WHERE YEAR(created) = #{year} AND status = 5
+
+                 UNION ALL
+
+                 SELECT department, username, nickname, point, bonus, created
+                 FROM sci_achievement_conversion
+                 WHERE YEAR(created) = #{year} AND status = 5
+             ) AS combined
+        GROUP BY department, username, nickname
+        ORDER BY department, username
+    </select>
+
+</mapper>

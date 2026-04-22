@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hb0730.boot.admin.modules.sys.system.mapper.SysUserMapper">
+    <sql id="Base_sql">
+        t.id,t.username,t.password,t.nickname,t.sex,t.idnumber,t.phone,t.department,t.major,
+        t.jobtitle,t.degree,t.nation,t.email,t.graduate,t.created_by,
+        t.created,t.modified_by,t.modified,t.is_enabled
+    </sql>
+    <select id="getRoleCodeByUsername" resultType="java.lang.String">
+        select t.role_code
+        from sys_role t,
+             sys_user_role t1,
+             sys_user t2
+        where t.id = t1.role_id
+          AND t.is_enable = 1
+          and t1.user_id = t2.id
+          and t2.username = #{username}
+    </select>
+    <!-- 根据角色ID 获取对应的权限ID集合 -->
+    <select id="queryUserRole" resultType="java.lang.String">
+        SELECT ur.role_id
+        FROM sys_user_role ur, sys_role r
+        WHERE 1 = 1  AND ur.role_id = r.id AND r.is_enable = 1 AND ur.user_id = #{userId}
+    </select>
+    <select id="allRoleCode" resultType="java.lang.String">
+        SELECT
+            a.role_code
+        FROM sys_role a
+        WHERE  a.is_enable=1
+    </select>
+    <select id="queryPage" resultType="com.hb0730.boot.admin.modules.sys.system.model.vo.UserVO">
+        SELECT
+            *
+        FROM `sys_user` t
+        WHERE 1=1
+        <if test="query.username!=null and query.username!=''">
+            AND t.username LIKE CONCAT('%',#{query.username},'%')
+        </if>
+        <if test="query.nickname!=null and query.nickname!=''">
+            AND t.nickname LIKE CONCAT('%',#{query.nickname},'%')
+        </if>
+        <if test="query.major!=null and query.major!=''">
+            AND t.major = #{query.major}
+        </if>
+        <if test="query.department!=null and query.department!=''">
+            AND t.department = #{query.department}
+        </if>
+        <if test="query.phone!=null and query.phone!=''">
+            AND t.phone = #{query.phone}
+        </if>
+        <if test="query.email!=null and query.email!=''">
+            AND t.email = #{query.email}
+        </if>
+        ORDER BY t.modified DESC
+    </select>
+    <select id="getByUsername" resultType="com.hb0730.boot.admin.modules.sys.system.model.entity.SysUser">
+        SELECT
+        <include refid="Base_sql"/>
+        FROM `sys_user` t
+        WHERE t.username = #{username}
+    </select>
+    <select id="selectUser" resultType="com.hb0730.boot.admin.modules.sys.system.model.entity.SysUser">
+        SELECT * FROM sys_user
+--         where username = '00276'
+        WHERE created > '2025-01-01 00:00:00'
+--         where idnumber = 'aynu11'
+    </select>
+    <insert id="saveUserRole">
+        INSERT INTO sys_user_role (id,user_id, role_id) VALUES
+        <foreach collection="roleIds" item="item" index="index" separator=",">
+            (md5(uuid()),#{userId}, #{item})
+        </foreach>
+    </insert>
+    <insert id="importUser">
+
+    </insert>
+    <insert id="importUserRole">
+        INSERT INTO sys_user_role (id,user_id, role_id) VALUES
+        <foreach collection="userIds" item="item" index="index" separator=",">
+            (md5(uuid()),#{item}, #{initRoleId})
+        </foreach>
+    </insert>
+    <insert id="insetrole">
+        INSERT INTO sys_user_role (id, user_id, role_id)
+        VALUES
+        <foreach collection="userIds" item="userId" separator=",">
+            (MD5(CONCAT(#{userId}, RAND())), #{userId}, '1851596599628337154')
+        </foreach>
+    </insert>
+    <delete id="delUserRoleByUserid">
+        DELETE FROM sys_user_role WHERE user_id = #{userId}
+    </delete>
+    <delete id="delUserRoleByUserids">
+        DELETE FROM sys_user_role WHERE user_id in
+        <foreach collection="userIds" item="item" index="index" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+    </delete>
+    <update id="resetPassword">
+        UPDATE sys_user
+        SET password = #{password}
+        WHERE username = #{username}
+    </update>
+    <update id="updateByUsername">
+        UPDATE sys_user
+        <set>
+            <if test="user.nickname != null">nickname = #{user.nickname},</if>
+            <if test="user.sex != null">sex = #{user.sex},</if>
+            <if test="user.idnumber != null">idnumber = #{user.idnumber},</if>
+            <if test="user.phone != null">phone = #{user.phone},</if>
+            <if test="user.department != null">department = #{user.department},</if>
+            <if test="user.major != null">major = #{user.major},</if>
+            <if test="user.jobtitle != null">jobtitle = #{user.jobtitle},</if>
+            <if test="user.degree != null">degree = #{user.degree},</if>
+            <if test="user.nation != null">nation = #{user.nation},</if>
+            <if test="user.email != null">email = #{user.email},</if>
+            <if test="user.graduate != null">graduate = #{user.graduate},</if>
+        </set>
+        WHERE username = #{username}
+    </update>
+
+
+</mapper>

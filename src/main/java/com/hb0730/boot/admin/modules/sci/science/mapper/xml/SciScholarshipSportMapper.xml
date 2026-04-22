@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hb0730.boot.admin.modules.sci.science.mapper.SciScholarshipSportMapper">
+
+    <resultMap id="BaseResultMap" type="com.hb0730.boot.admin.modules.sci.science.model.entity.SciScholarshipSport">
+            <id property="id" column="id" jdbcType="VARCHAR"/>
+            <result property="username" column="username" jdbcType="VARCHAR"/>
+            <result property="nickname" column="nickname" jdbcType="VARCHAR"/>
+            <result property="department" column="department" jdbcType="VARCHAR"/>
+            <result property="sportName" column="sport_name" jdbcType="VARCHAR"/>
+            <result property="firstAuthor" column="first_author" jdbcType="VARCHAR"/>
+            <result property="sportTime" column="sport_time" jdbcType="TIMESTAMP"/>
+            <result property="sportNumber" column="sport_number" jdbcType="VARCHAR"/>
+            <result property="sportCategory" column="sport_category" jdbcType="VARCHAR"/>
+            <result property="sportGrade" column="sport_grade" jdbcType="VARCHAR"/>
+            <result property="sportOrg" column="sport_org" jdbcType="VARCHAR"/>
+            <result property="point" column="point" jdbcType="VARCHAR"/>
+            <result property="bonus" column="bonus" jdbcType="VARCHAR"/>
+            <result property="path" column="path" jdbcType="VARCHAR"/>
+            <result property="status" column="status" jdbcType="TINYINT"/>
+            <result property="modified" column="modified" jdbcType="TIMESTAMP"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,username,nickname,
+        department,sport_name,first_author,
+        sport_time,sport_number,sport_category,
+        sport_grade,sport_org,point,
+        bonus,path,satus,
+        modified,remark
+    </sql>
+    <update id="updateByIds">
+
+    </update>
+    <select id="queryPage"
+            resultType="com.hb0730.boot.admin.modules.sci.science.model.entity.SciScholarshipSport">
+        SELECT * FROM sci_scholarship_sport t
+        WHERE 1=1
+        <if test="query.username != null and query.username != ''">
+            AND t.username = #{query.username}
+        </if>
+        <if test="query.nickname != null and query.nickname != ''">
+            AND t.nickname = #{query.nickname}
+        </if>
+        <if test="query.department != null and query.department != ''">
+            AND t.department = #{query.department}
+        </if>
+        <if test="query.sportName != null and query.sportName != ''">
+            AND t.sport_name LIKE CONCAT('%', #{query.sportName}, '%')
+        </if>
+        <if test="query.firstAuthor != null and query.firstAuthor != ''">
+            AND t.first_author = #{query.firstAuthor}
+        </if>
+        <if test="query.sportTime != null">
+            AND t.sport_time = #{query.sportTime}
+        </if>
+        <if test="query.sportGrade != null and query.sportGrade != ''">
+            AND t.sport_grade LIKE CONCAT('%', #{query.sportGrade}, '%')
+        </if>
+        <if test="query.startTime != null">
+            AND t.modified &gt;= #{query.startTime}
+        </if>
+        <if test="query.endTime != null">
+            AND t.modified &lt;= #{query.endTime}
+        </if>
+        <if test="query.status != null and !query.status.isEmpty()">
+            AND t.status IN
+            <foreach item="status" collection="query.status" open="(" separator="," close=")">
+                #{status}
+            </foreach>
+        </if>
+        ORDER BY t.status ASC, t.modified DESC
+    </select>
+</mapper>

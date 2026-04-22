@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hb0730.boot.admin.modules.sci.monitor.mapper.SciMessageMapper">
+    <update id="updateProStatus" parameterType="map">
+        UPDATE ${tableName}
+        <set>
+            <if test="sciMessage.status != null">status = #{sciMessage.status},</if>
+        </set>
+        WHERE id = #{sciMessage.sciId}
+    </update>
+    <update id="updateByIds">
+        UPDATE sci_msg
+        SET status = #{status}
+        WHERE sci_id IN
+        <foreach collection="sciIds" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+    <delete id="deleteSciAndMsg" parameterType="map">
+        delete from ${tableName}
+        WHERE 1 = 1
+        <if test="sciMessage.sciId != null">
+            AND id = #{sciMessage.sciId}
+        </if>
+    </delete>
+    <delete id="deleteBySciIds">
+        DELETE FROM sci_msg
+        WHERE sci_id IN
+        <foreach collection="ids" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+</mapper>
