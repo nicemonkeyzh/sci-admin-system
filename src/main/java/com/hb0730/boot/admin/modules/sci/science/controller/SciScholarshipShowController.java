@@ -4,6 +4,7 @@ import com.hb0730.boot.admin.base.R;
 import com.hb0730.boot.admin.data.domain.BasePage;
 import com.hb0730.boot.admin.modules.sci.monitor.model.bo.SciExportBo;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciScholarshipShow;
+import com.hb0730.boot.admin.modules.sci.science.model.query.SciPaperConferenceQuery;
 import com.hb0730.boot.admin.modules.sci.science.model.query.SciScholarshipShowQuery;
 import com.hb0730.boot.admin.modules.sci.science.service.SciScholarshipShowService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -60,7 +61,7 @@ public class SciScholarshipShowController {
         return this.sciScholarshipShowService.deleteByIds(ids);
     }
     @PostMapping(value = "/exportData")
-    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo sciExportBo) {
-        if(sciExportBo.getQuery()!=null) this.sciScholarshipShowService.exportData(response, sciExportBo);
+    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo<SciScholarshipShowQuery> sciExportBo) {
+        if(sciExportBo.getQuery()!=null)this.sciScholarshipShowService.exportData(response, sciExportBo);
     }
 }

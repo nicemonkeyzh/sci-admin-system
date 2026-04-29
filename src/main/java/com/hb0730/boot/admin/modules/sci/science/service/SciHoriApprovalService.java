@@ -14,6 +14,7 @@ import com.hb0730.boot.admin.modules.sci.science.mapper.SciHoriApprovalMapper;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciHoriApproval;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciHoriApproval;
 import com.hb0730.boot.admin.modules.sci.science.model.query.SciHoriApprovalQuery;
+import com.hb0730.boot.admin.modules.sci.science.model.query.SciPaperConferenceQuery;
 import com.hb0730.boot.admin.security.model.UserInfo;
 import com.hb0730.boot.admin.security.util.SecurityUtil;
 import org.modelmapper.ModelMapper;
@@ -124,22 +125,15 @@ public class SciHoriApprovalService extends BaseServiceImpl<SciHoriApprovalMappe
 
 
 
-    public void exportData(HttpServletResponse response, SciExportBo sciExportBo) {
-        // 获取 query 字段，它是一个 Map<String, String>
-        Map<String, String> queryMap = sciExportBo.getQuery();
-        // 创建 SciHoriApprovalQuery 对象
-        SciHoriApprovalQuery query = new SciHoriApprovalQuery();
-        ModelMapper modelMapper = new ModelMapper();
-        // 将 queryMap 中的字段自动映射到 SciHoriApprovalQuery 对象
-        modelMapper.map(queryMap, query);
-        List<SciHoriApproval> vos = this.baseMapper.queryPage(null,query);
-        try {
-            // 调用工具类导出数据
-            ExportFileUtil.exportData(response,sciExportBo.getValues(), vos);
-        } catch (IOException e) {
-            // 处理异常
-            e.printStackTrace();
-        }
+    public void exportData(
+            HttpServletResponse response,
+            SciExportBo<SciHoriApprovalQuery> sciExportBo
+    ) {
+        ExportFileUtil.exportByQuery(
+                response,
+                sciExportBo,
+                query -> this.baseMapper.queryPage(null, query)
+        );
     }
 
     @Transactional(rollbackFor = Exception.class)

@@ -13,6 +13,7 @@ import com.hb0730.boot.admin.modules.sci.science.mapper.SciManagementTeamMapper;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciManagementTeam;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciManagementTeam;
 import com.hb0730.boot.admin.modules.sci.science.model.query.SciManagementTeamQuery;
+import com.hb0730.boot.admin.modules.sci.science.model.query.SciPaperConferenceQuery;
 import com.hb0730.boot.admin.security.model.UserInfo;
 import com.hb0730.boot.admin.security.util.SecurityUtil;
 import org.modelmapper.ModelMapper;
@@ -73,22 +74,15 @@ public class SciManagementTeamService extends BaseServiceImpl<SciManagementTeamM
 
 
 
-    public void exportData(HttpServletResponse response, SciExportBo sciExportBo) {
-        // 获取 query 字段，它是一个 Map<String, String>
-        Map<String, String> queryMap = sciExportBo.getQuery();
-        // 创建 SciManagementTeamQuery 对象
-        SciManagementTeamQuery query = new SciManagementTeamQuery();
-        ModelMapper modelMapper = new ModelMapper();
-        // 将 queryMap 中的字段自动映射到 SciManagementTeamQuery 对象
-        modelMapper.map(queryMap, query);
-        List<SciManagementTeam> vos = this.baseMapper.queryPage(null,query);
-        try {
-            // 调用工具类导出数据
-            ExportFileUtil.exportData(response,sciExportBo.getValues(), vos);
-        } catch (IOException e) {
-            // 处理异常
-            e.printStackTrace();
-        }
+    public void exportData(
+            HttpServletResponse response,
+            SciExportBo<SciManagementTeamQuery> sciExportBo
+    ) {
+        ExportFileUtil.exportByQuery(
+                response,
+                sciExportBo,
+                query -> this.baseMapper.queryPage(null, query)
+        );
     }
 }
 

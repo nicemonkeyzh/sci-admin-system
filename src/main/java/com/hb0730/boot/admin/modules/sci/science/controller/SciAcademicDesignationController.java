@@ -5,6 +5,7 @@ import com.hb0730.boot.admin.data.domain.BasePage;
 import com.hb0730.boot.admin.modules.sci.monitor.model.bo.SciExportBo;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciAcademicDesignation;
 import com.hb0730.boot.admin.modules.sci.science.model.query.SciAcademicDesignationQuery;
+import com.hb0730.boot.admin.modules.sci.science.model.query.SciPaperConferenceQuery;
 import com.hb0730.boot.admin.modules.sci.science.service.SciAcademicDesignationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -61,7 +62,7 @@ public class SciAcademicDesignationController {
         return this.sciAcademicDesignationService.deleteByIds(ids);
     }
     @PostMapping(value = "/exportData")
-    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo sciExportBo) {
-        if(sciExportBo.getQuery()!=null) this.sciAcademicDesignationService.exportData(response, sciExportBo);
+    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo<SciAcademicDesignationQuery> sciExportBo) {
+        if(sciExportBo.getQuery()!=null)this.sciAcademicDesignationService.exportData(response, sciExportBo);
     }
 }

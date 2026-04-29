@@ -122,22 +122,15 @@ public class SciPaperConferenceService extends BaseServiceImpl<SciPaperConferenc
 
 
 
-    public void exportData(HttpServletResponse response, SciExportBo sciExportBo) {
-        // 获取 query 字段，它是一个 Map<String, String>
-        Map<String, String> queryMap = sciExportBo.getQuery();
-        // 创建 SciPaperConferenceQuery 对象
-        SciPaperConferenceQuery query = new SciPaperConferenceQuery();
-        ModelMapper modelMapper = new ModelMapper();
-        // 将 queryMap 中的字段自动映射到 SciPaperConferenceQuery 对象
-        modelMapper.map(queryMap, query);
-        List<SciPaperConference> vos = this.baseMapper.queryPage(null,query);
-             try {
-                // 调用工具类导出数据
-                ExportFileUtil.exportData(response,sciExportBo.getValues(), vos);
-            } catch (IOException e) {
-                // 处理异常
-                e.printStackTrace();
-            }
+    public void exportData(
+            HttpServletResponse response,
+            SciExportBo<SciPaperConferenceQuery> sciExportBo
+    ) {
+        ExportFileUtil.exportByQuery(
+                response,
+                sciExportBo,
+                query -> this.baseMapper.queryPage(null, query)
+        );
     }
 
     @Transactional(rollbackFor = Exception.class)

@@ -5,6 +5,7 @@ import com.hb0730.boot.admin.data.domain.BasePage;
 import com.hb0730.boot.admin.modules.sci.monitor.model.bo.SciExportBo;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciIntellSoftware;
 import com.hb0730.boot.admin.modules.sci.science.model.query.SciIntellSoftwareQuery;
+import com.hb0730.boot.admin.modules.sci.science.model.query.SciPaperConferenceQuery;
 import com.hb0730.boot.admin.modules.sci.science.service.SciIntellSoftwareService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -59,7 +60,7 @@ public class SciIntellSoftwareController {
         return this.sciIntellSoftwareService.deleteByIds(ids);
     }
     @PostMapping(value = "/exportData")
-    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo sciExportBo) {
-        if(sciExportBo.getQuery()!=null) this.sciIntellSoftwareService.exportData(response, sciExportBo);
+    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo<SciIntellSoftwareQuery> sciExportBo) {
+        if(sciExportBo.getQuery()!=null)this.sciIntellSoftwareService.exportData(response, sciExportBo);
     }
 }

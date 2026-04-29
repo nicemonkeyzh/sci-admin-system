@@ -14,8 +14,10 @@ import com.hb0730.boot.admin.modules.sci.science.mapper.SciHoriFinishMapper;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciHoriFinish;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciHoriFinish;
 import com.hb0730.boot.admin.modules.sci.science.model.query.SciHoriFinishQuery;
+import com.hb0730.boot.admin.modules.sci.science.model.query.SciPaperConferenceQuery;
 import com.hb0730.boot.admin.security.model.UserInfo;
 import com.hb0730.boot.admin.security.util.SecurityUtil;
+import org.apache.poi.ss.formula.functions.T;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -124,22 +126,15 @@ public class SciHoriFinishService extends BaseServiceImpl<SciHoriFinishMapper, S
 
 
 
-    public void exportData(HttpServletResponse response, SciExportBo sciExportBo) {
-        // 获取 query 字段，它是一个 Map<String, String>
-        Map<String, String> queryMap = sciExportBo.getQuery();
-        // 创建 SciHoriFinishQuery 对象
-        SciHoriFinishQuery query = new SciHoriFinishQuery();
-        ModelMapper modelMapper = new ModelMapper();
-        // 将 queryMap 中的字段自动映射到 SciHoriFinishQuery 对象
-        modelMapper.map(queryMap, query);
-        List<SciHoriFinish> vos = this.baseMapper.queryPage(null,query);
-        try {
-            // 调用工具类导出数据
-            ExportFileUtil.exportData(response,sciExportBo.getValues(), vos);
-        } catch (IOException e) {
-            // 处理异常
-            e.printStackTrace();
-        }
+    public void exportData(
+            HttpServletResponse response,
+            SciExportBo<SciHoriFinishQuery> sciExportBo
+    ) {
+        ExportFileUtil.exportByQuery(
+                response,
+                sciExportBo,
+                query -> this.baseMapper.queryPage(null, query)
+        );
     }
 
     @Transactional(rollbackFor = Exception.class)

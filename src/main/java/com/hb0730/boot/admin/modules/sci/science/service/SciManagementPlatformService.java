@@ -12,6 +12,7 @@ import com.hb0730.boot.admin.modules.sci.monitor.util.ExportFileUtil;
 import com.hb0730.boot.admin.modules.sci.science.mapper.SciManagementPlatformMapper;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciManagementPlatform;
 import com.hb0730.boot.admin.modules.sci.science.model.query.SciManagementPlatformQuery;
+import com.hb0730.boot.admin.modules.sci.science.model.query.SciPaperConferenceQuery;
 import com.hb0730.boot.admin.security.model.UserInfo;
 import com.hb0730.boot.admin.security.util.SecurityUtil;
 import org.modelmapper.ModelMapper;
@@ -74,22 +75,15 @@ public class SciManagementPlatformService extends BaseServiceImpl<SciManagementP
 
 
 
-    public void exportData(HttpServletResponse response, SciExportBo sciExportBo) {
-        // 获取 query 字段，它是一个 Map<String, String>
-        Map<String, String> queryMap = sciExportBo.getQuery();
-        // 创建 SciManagementPlatformQuery 对象
-        SciManagementPlatformQuery query = new SciManagementPlatformQuery();
-        ModelMapper modelMapper = new ModelMapper();
-        // 将 queryMap 中的字段自动映射到 SciManagementPlatformQuery 对象
-        modelMapper.map(queryMap, query);
-        List<SciManagementPlatform> vos = this.baseMapper.queryPage(null,query);
-        try {
-            // 调用工具类导出数据
-            ExportFileUtil.exportData(response,sciExportBo.getValues(), vos);
-        } catch (IOException e) {
-            // 处理异常
-            e.printStackTrace();
-        }
+    public void exportData(
+            HttpServletResponse response,
+            SciExportBo<SciManagementPlatformQuery> sciExportBo
+    ) {
+        ExportFileUtil.exportByQuery(
+                response,
+                sciExportBo,
+                query -> this.baseMapper.queryPage(null, query)
+        );
     }
 }
 

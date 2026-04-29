@@ -60,10 +60,10 @@
             </foreach>
         </if>
         <if test="query.startTime != null">
-            AND t.modified &gt;= #{query.startTime}
+            AND t.created &gt;= #{query.startTime}
         </if>
         <if test="query.endTime != null">
-            AND t.modified &lt;= #{query.endTime}
+            AND t.created &lt;= #{query.endTime}
         </if>
         ORDER BY t.status ASC, t.modified DESC
     </select>

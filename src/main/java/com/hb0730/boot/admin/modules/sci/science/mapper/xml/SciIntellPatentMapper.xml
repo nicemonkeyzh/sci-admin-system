@@ -81,10 +81,10 @@
             AND t.finish_time = #{query.finishTime}
         </if>
         <if test="query.startTime != null">
-            AND t.modified &gt;= #{query.startTime}
+            AND t.created &gt;= #{query.startTime}
         </if>
         <if test="query.endTime != null">
-            AND t.modified &lt;= #{query.endTime}
+            AND t.created &lt;= #{query.endTime}
         </if>
         <if test="query.status != null and !query.status.isEmpty()">
             AND t.status IN

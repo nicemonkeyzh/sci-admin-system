@@ -6,6 +6,7 @@ import com.hb0730.boot.admin.data.domain.BasePage;
 import com.hb0730.boot.admin.modules.sci.monitor.model.bo.SciExportBo;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciManagementTeam;
 import com.hb0730.boot.admin.modules.sci.science.model.query.SciManagementTeamQuery;
+import com.hb0730.boot.admin.modules.sci.science.model.query.SciPaperConferenceQuery;
 import com.hb0730.boot.admin.modules.sci.science.service.SciManagementTeamService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -54,7 +55,7 @@ public class SciManagementTeamController {
         return this.sciManagementTeamService.deleteByIds(ids);
     }
     @PostMapping(value = "/exportData")
-    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo sciExportBo) {
-        if(sciExportBo.getQuery()!=null) this.sciManagementTeamService.exportData(response, sciExportBo);
+    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo<SciManagementTeamQuery> sciExportBo) {
+        if(sciExportBo.getQuery()!=null)this.sciManagementTeamService.exportData(response, sciExportBo);
     }
 }

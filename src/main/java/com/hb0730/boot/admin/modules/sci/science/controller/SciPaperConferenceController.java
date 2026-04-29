@@ -62,7 +62,7 @@ public class SciPaperConferenceController {
         return this.sciPaperConferenceService.deleteByIds(ids);
     }
     @PostMapping(value = "/exportData")
-    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo sciExportBo) {
-        if(sciExportBo.getQuery()!=null) this.sciPaperConferenceService.exportData(response, sciExportBo);
+    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo<SciPaperConferenceQuery> sciExportBo) {
+        if(sciExportBo.getQuery()!=null)this.sciPaperConferenceService.exportData(response, sciExportBo);
     }
 }

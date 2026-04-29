@@ -5,6 +5,7 @@ import com.hb0730.boot.admin.data.domain.BasePage;
 import com.hb0730.boot.admin.modules.sci.monitor.model.bo.SciExportBo;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciAchievementSetup;
 import com.hb0730.boot.admin.modules.sci.science.model.query.SciAchievementSetupQuery;
+import com.hb0730.boot.admin.modules.sci.science.model.query.SciPaperConferenceQuery;
 import com.hb0730.boot.admin.modules.sci.science.service.SciAchievementSetupService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -61,7 +62,7 @@ public class SciAchievementSetupController {
         return this.sciAchievementSetupService.deleteByIds(ids);
     }
     @PostMapping(value = "/exportData")
-    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo sciExportBo) {
-        if(sciExportBo.getQuery()!=null) this.sciAchievementSetupService.exportData(response, sciExportBo);
+    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo<SciAchievementSetupQuery> sciExportBo) {
+        if(sciExportBo.getQuery()!=null)this.sciAchievementSetupService.exportData(response, sciExportBo);
     }
 }

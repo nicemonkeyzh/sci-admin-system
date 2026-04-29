@@ -2,15 +2,20 @@ package com.hb0730.boot.admin.modules.sci.monitor.model.bo;
 
 import lombok.Data;
 import lombok.ToString;
+import org.apache.poi.ss.formula.functions.T;
 
 import java.util.Map;
 
 @Data
 @ToString
-public class SciExportBo {
-    // query 字段的类型是泛型 T
-    private Map<String, String> query;
+public class SciExportBo<T> {
+    /**
+     * 查询条件
+     */
+    private T query;
 
-    // values 字段是 Map<String, String>
+    /**
+     * 导出字段
+     */
     private Map<String, String> values;
 }

@@ -4,6 +4,7 @@ import com.hb0730.boot.admin.base.R;
 import com.hb0730.boot.admin.data.domain.BasePage;
 import com.hb0730.boot.admin.modules.sci.monitor.model.bo.SciExportBo;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciVerFinish;
+import com.hb0730.boot.admin.modules.sci.science.model.query.SciPaperConferenceQuery;
 import com.hb0730.boot.admin.modules.sci.science.model.query.SciVerFinishQuery;
 import com.hb0730.boot.admin.modules.sci.science.service.SciVerFinishService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -60,7 +61,7 @@ public class SciVerFinishController {
         return this.sciVerFinishService.deleteByIds(ids);
     }
     @PostMapping(value = "/exportData")
-    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo sciExportBo) {
-        if(sciExportBo.getQuery()!=null) this.sciVerFinishService.exportData(response, sciExportBo);
+    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo<SciVerFinishQuery> sciExportBo) {
+        if(sciExportBo.getQuery()!=null)this.sciVerFinishService.exportData(response, sciExportBo);
     }
 }

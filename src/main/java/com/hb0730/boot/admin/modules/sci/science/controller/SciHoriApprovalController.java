@@ -5,6 +5,7 @@ import com.hb0730.boot.admin.data.domain.BasePage;
 import com.hb0730.boot.admin.modules.sci.monitor.model.bo.SciExportBo;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciHoriApproval;
 import com.hb0730.boot.admin.modules.sci.science.model.query.SciHoriApprovalQuery;
+import com.hb0730.boot.admin.modules.sci.science.model.query.SciPaperConferenceQuery;
 import com.hb0730.boot.admin.modules.sci.science.service.SciHoriApprovalService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -59,7 +60,7 @@ public class SciHoriApprovalController {
         return this.sciHoriApprovalService.deleteByIds(ids);
     }
     @PostMapping(value = "/exportData")
-    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo sciExportBo) {
-        if(sciExportBo.getQuery()!=null) this.sciHoriApprovalService.exportData(response, sciExportBo);
+    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo<SciHoriApprovalQuery> sciExportBo) {
+        if(sciExportBo.getQuery()!=null)this.sciHoriApprovalService.exportData(response, sciExportBo);
     }
 }

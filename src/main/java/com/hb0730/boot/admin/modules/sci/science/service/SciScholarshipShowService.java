@@ -13,6 +13,7 @@ import com.hb0730.boot.admin.modules.sci.monitor.util.ExportFileUtil;
 import com.hb0730.boot.admin.modules.sci.science.mapper.SciScholarshipShowMapper;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciScholarshipShow;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciScholarshipShow;
+import com.hb0730.boot.admin.modules.sci.science.model.query.SciPaperConferenceQuery;
 import com.hb0730.boot.admin.modules.sci.science.model.query.SciScholarshipShowQuery;
 import com.hb0730.boot.admin.security.model.UserInfo;
 import com.hb0730.boot.admin.security.util.SecurityUtil;
@@ -124,22 +125,15 @@ public class SciScholarshipShowService extends BaseServiceImpl<SciScholarshipSho
 
 
 
-    public void exportData(HttpServletResponse response, SciExportBo sciExportBo) {
-        // 获取 query 字段，它是一个 Map<String, String>
-        Map<String, String> queryMap = sciExportBo.getQuery();
-        // 创建 SciScholarshipShowQuery 对象
-        SciScholarshipShowQuery query = new SciScholarshipShowQuery();
-        ModelMapper modelMapper = new ModelMapper();
-        // 将 queryMap 中的字段自动映射到 SciScholarshipShowQuery 对象
-        modelMapper.map(queryMap, query);
-        List<SciScholarshipShow> vos = this.baseMapper.queryPage(null,query);
-        try {
-            // 调用工具类导出数据
-            ExportFileUtil.exportData(response,sciExportBo.getValues(), vos);
-        } catch (IOException e) {
-            // 处理异常
-            e.printStackTrace();
-        }
+    public void exportData(
+            HttpServletResponse response,
+            SciExportBo<SciScholarshipShowQuery> sciExportBo
+    ) {
+        ExportFileUtil.exportByQuery(
+                response,
+                sciExportBo,
+                query -> this.baseMapper.queryPage(null, query)
+        );
     }
 
     @Transactional(rollbackFor = Exception.class)

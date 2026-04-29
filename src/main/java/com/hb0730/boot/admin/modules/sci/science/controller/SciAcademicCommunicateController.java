@@ -5,6 +5,7 @@ import com.hb0730.boot.admin.data.domain.BasePage;
 import com.hb0730.boot.admin.modules.sci.monitor.model.bo.SciExportBo;
 import com.hb0730.boot.admin.modules.sci.science.model.entity.SciAcademicCommunicate;
 import com.hb0730.boot.admin.modules.sci.science.model.query.SciAcademicCommunicateQuery;
+import com.hb0730.boot.admin.modules.sci.science.model.query.SciPaperConferenceQuery;
 import com.hb0730.boot.admin.modules.sci.science.service.SciAcademicCommunicateService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -61,7 +62,7 @@ public class SciAcademicCommunicateController {
         return this.sciAcademicCommunicateService.deleteByIds(ids);
     }
     @PostMapping(value = "/exportData")
-    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo sciExportBo) {
-        if(sciExportBo.getQuery()!=null) this.sciAcademicCommunicateService.exportData(response, sciExportBo);
+    public void exportData(HttpServletResponse response , @Validated @RequestBody SciExportBo<SciAcademicCommunicateQuery> sciExportBo) {
+        if(sciExportBo.getQuery()!=null)this.sciAcademicCommunicateService.exportData(response, sciExportBo);
     }
 }
